@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/backend.Dockerfile
+    container_name: whiteboard-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+    networks:
+      - whiteboard
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infra/frontend.Dockerfile
+    container_name: whiteboard-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - whiteboard
+
+networks:
+  whiteboard:
+    driver: bridge
